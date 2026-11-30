@@ -1,12 +1,5 @@
 /* ahrdn.com. Vanilla JS, no dependencies. */
 
-/* Status banner (homepage): dismissal persists for the session. */
-function dismissBanner() {
-  var banner = document.getElementById('status-banner');
-  if (banner) banner.classList.add('dismissed');
-  try { sessionStorage.setItem('banner-dismissed', 'true'); } catch (e) {}
-}
-
 /* Mobile nav */
 function toggleNav(btn) {
   var open = btn.getAttribute('aria-expanded') === 'true';
@@ -129,3 +122,25 @@ function toggleNav(btn) {
   arts.forEach(function (a) { observer.observe(a); });
 })();
 
+
+/* Email links: the visitor's mail app opens as usual, and the address is
+   also copied, with a short note, for people who use webmail. */
+(function () {
+  var toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.setAttribute('role', 'status');
+  toast.setAttribute('aria-live', 'polite');
+  document.body.appendChild(toast);
+  var timer;
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a || !navigator.clipboard) return;
+    var address = a.getAttribute('href').slice(7).split('?')[0];
+    navigator.clipboard.writeText(address).then(function () {
+      toast.textContent = 'Email address copied: ' + address;
+      toast.classList.add('show');
+      clearTimeout(timer);
+      timer = setTimeout(function () { toast.classList.remove('show'); }, 4000);
+    }, function () {});
+  });
+})();

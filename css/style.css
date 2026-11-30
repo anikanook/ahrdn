@@ -153,27 +153,16 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
   .masthead__links.open { display: flex; }
 }
 
-/* --- Status banner: sits inside the sticky masthead, so it stays
-   on screen until it is dismissed --- */
+/* --- Status banner: sits inside the sticky masthead, on every page.
+   No dismiss button, by design. --- */
 .status-banner {
   background: var(--paper-2);
   border-bottom: 1px solid var(--rule);
   color: var(--ink-soft);
   font-size: var(--tx-sm); text-align: center;
-  padding: 9px 48px;
-  position: relative;
-  max-height: 80px;
-  transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.3s ease;
+  padding: 9px 16px;
 }
 .status-banner a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
-.status-banner__close {
-  position: absolute; right: var(--s2); top: 50%; transform: translateY(-50%);
-  background: none; border: none; color: var(--ink-soft); cursor: pointer;
-  font-size: 1rem; opacity: 0.7; padding: 4px 8px;
-}
-.status-banner__close:hover { opacity: 1; }
-.status-banner.dismissed { max-height: 0; padding: 0; opacity: 0; overflow: hidden; border: none; }
-html.banner-dismissed .status-banner { display: none; }
 
 /* --- Typography --- */
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.15; color: var(--ink); font-optical-sizing: auto; }
@@ -440,6 +429,18 @@ p:last-child { margin-bottom: 0; }
 .contact-note { font-size: var(--tx-sm); color: var(--slate); }
 .contact-note a { color: var(--slate); text-decoration: underline; text-underline-offset: 2px; }
 .contact-note a:hover { color: var(--ink); }
+
+/* --- Toast: confirms an email address was copied --- */
+.toast {
+  position: fixed; left: 50%; bottom: 88px; transform: translate(-50%, 8px);
+  background: var(--ink); color: var(--paper);
+  font-size: var(--tx-sm); padding: 10px 16px;
+  max-width: calc(100% - 32px); text-align: center;
+  opacity: 0; pointer-events: none; z-index: 300;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+@media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 
 /* --- Utility --- */
 .sr-only {

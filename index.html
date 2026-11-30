@@ -21,10 +21,8 @@
   <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/libre-franklin-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <script>
-    /* Hide the status banner pre-paint if dismissed this session */
     (function () {
       try {
-        if (sessionStorage.getItem('banner-dismissed') === 'true') document.documentElement.classList.add('banner-dismissed');
         /* Arrival animation: once per visit, never with reduce motion */
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && sessionStorage.getItem('intro-played') !== 'true') {
           document.documentElement.classList.add('intro');
@@ -41,8 +39,7 @@
 
   <div class="masthead-wrap" id="masthead-wrap">
     <div class="status-banner" id="status-banner">
-      Exploring my next full-time product management role — <a href="about.html">learn more</a> or <a href="mailto:hello@ahrdn.com">get in touch</a>.
-      <button class="status-banner__close" onclick="dismissBanner()" aria-label="Dismiss">&times;</button>
+      Open to full-time PM roles · <a href="mailto:hello@ahrdn.com">Get in touch</a>
     </div>
     <div class="container">
       <nav class="masthead" aria-label="Main navigation">
@@ -53,7 +50,8 @@
         <ul class="masthead__links" id="nav-links">
           <li><a href="index.html" class="active">Work</a></li>
           <li><a href="about.html">About</a></li>
-          <li><a href="work-with-me.html" class="nav-cta">Work with me</a></li>
+          <li><a href="work-with-me.html">Work with me</a></li>
+          <li><a href="mailto:hello@ahrdn.com" class="nav-cta">Get in touch</a></li>
         </ul>
       </nav>
     </div>
@@ -152,7 +150,7 @@
             <p class="footer-label">Connect</p>
             <nav aria-label="External links">
               <a href="mailto:hello@ahrdn.com" class="footer-external">Email</a>
-              <a href="https://www.linkedin.com/in/anikaharden" class="footer-external" rel="noopener">LinkedIn</a>
+              <a href="https://www.linkedin.com/in/anikaharden" class="footer-external" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
             </nav>
           </div>
         </div>
